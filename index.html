@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Questionário | Titan Imports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#000; --white:#f5f5f5; --green:#b8ff00; --muted:#bdbdbd; }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body {
+      min-height:100vh; background:var(--black); color:var(--white);
+      font-family:'Montserrat',Arial,sans-serif; display:flex; flex-direction:column;
+      overflow-x:hidden; position:relative;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.22;
+      background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.75) 70%,transparent 100%);
+    }
+    header {
+      min-height:92px; padding:20px clamp(22px,5vw,64px); display:flex;
+      align-items:center; justify-content:space-between; border-bottom:1px solid #292929;
+      position:relative; z-index:1;
+    }
+    .brand { display:flex; align-items:center; gap:18px; letter-spacing:.02em; }
+    .brand-mark { width:9px; height:9px; background:var(--green); display:inline-block; }
+    .brand-name { font-size:clamp(17px,2vw,22px); font-weight:500; }
+    .brand-name strong { font-weight:900; }
+    .header-meta { color:#d0d0d0; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    main {
+      width:min(100% - 40px,760px); margin:auto; padding:72px 0 88px;
+      display:flex; align-items:center; justify-content:center; flex:1; position:relative; z-index:1;
+    }
+    .panel { width:100%; text-align:center; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:12px; border:1px solid #383838;
+      border-radius:4px; padding:12px 16px; color:#d8d8d8; font-size:11px;
+      font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin-bottom:34px;
+    }
+    .eyebrow::before { content:""; width:8px; height:8px; background:var(--green); }
+    .progress { display:flex; justify-content:center; gap:8px; margin:0 auto 30px; }
+    .progress span { width:34px; height:4px; background:#343434; transition:background .2s ease; }
+    .progress span.active { background:var(--green); }
+    h1 {
+      font-size:clamp(29px,5.2vw,54px); line-height:1.12; letter-spacing:-.055em;
+      font-weight:900; text-transform:uppercase; margin:0 auto 18px; max-width:720px;
+    }
+    h1 .accent { color:var(--green); }
+    .subtitle { color:#c6c6c6; font-size:clamp(14px,1.8vw,17px); line-height:1.75; max-width:590px; margin:0 auto 36px; }
+    .choices { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    button {
+      appearance:none; border:1px solid var(--green); background:var(--green); color:#050505;
+      min-width:170px; padding:18px 30px; border-radius:5px; cursor:pointer;
+      font:900 14px 'Montserrat',Arial,sans-serif; letter-spacing:.08em; transition:transform .18s,background .18s,color .18s;
+    }
+    button:hover { transform:translateY(-2px); background:#d0ff55; }
+    button.secondary { background:transparent; color:var(--white); border-color:#555; }
+    button.secondary:hover { border-color:var(--green); color:var(--green); background:rgba(184,255,0,.06); }
+    .hidden { display:none; }
+    .destination { color:#aaa; font-size:11px; letter-spacing:.1em; line-height:1.7; margin-top:28px; text-transform:uppercase; }
+    .destination strong { color:var(--green); font-weight:800; }
+    footer { position:relative; z-index:1; border-top:1px solid #242424; padding:18px 22px; text-align:center; color:#8d8d8d; font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    @media(max-width:520px) {
+      header { min-height:76px; }
+      .header-meta { font-size:9px; letter-spacing:.1em; }
+      main { padding:54px 0 64px; }
+      .eyebrow { font-size:9px; margin-bottom:28px; }
+      .choices { flex-direction:column; align-items:stretch; }
+      button { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-mark"></span><div class="brand-name"><strong>TITAN</strong> IMPORTS</div></div>
+    <div class="header-meta">● &nbsp; CANAL OFICIAL &nbsp; | &nbsp; PT-BR</div>
+  </header>
+
+  <main>
+    <section class="panel" aria-live="polite">
+      <div class="eyebrow">TITAN IMPORTS &nbsp; | &nbsp; QUESTIONÁRIO</div>
+      <div class="progress" aria-label="Progresso do questionário">
+        <span id="step1" class="active"></span><span id="step2"></span>
+      </div>
+
+      <div id="question1">
+        <h1><span class="accent">Você está seguindo</span><br>alguma dieta atualmente?</h1>
+        <p class="subtitle">Responda à pergunta para continuar.</p>
+        <div class="choices">
+          <button type="button" data-answer="SIM">SIM</button>
+          <button type="button" class="secondary" data-answer="NÃO">NÃO</button>
+        </div>
+      </div>
+
+      <div id="question2" class="hidden">
+        <h1><span class="accent">Você considera que mantém</span><br>uma alimentação saudável?</h1>
+        <p class="subtitle">Só mais uma pergunta.</p>
+        <div class="choices">
+          <button type="button" data-answer="SIM">SIM</button>
+          <button type="button" class="secondary" data-answer="NÃO">NÃO</button>
+        </div>
+      </div>
+
+      <div id="finish" class="hidden">
+        <h1><span class="accent">Tudo certo!</span><br>Continue para Titan Imports.</h1>
+        <p class="subtitle">Suas respostas foram registradas nesta página. Ao continuar, o site oficial da Titan Imports será aberto em uma nova aba.</p>
+        <div class="choices">
+          <button type="button" id="continue">ACESSAR TITAN IMPORTS ↗</button>
+        </div>
+        <p class="destination">Destino oficial: <strong>titan-imports.vercel.app</strong></p>
+      </div>
+    </section>
+  </main>
+  <footer> TITAN IMPORTS &nbsp; • &nbsp; CANAL OFICIAL </footer>
+
+  <script>
+    const q1 = document.getElementById('question1');
+    const q2 = document.getElementById('question2');
+    const finish = document.getElementById('finish');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+
+    q1.querySelectorAll('button[data-answer]').forEach(button => {
+      button.addEventListener('click', () => {
+        q1.classList.add('hidden');
+        q2.classList.remove('hidden');
+        step2.classList.add('active');
+      });
+    });
+
+    q2.querySelectorAll('button[data-answer]').forEach(button => {
+      button.addEventListener('click', () => {
+        // Abre o site oficial imediatamente após a segunda resposta,
+        // dentro do clique do usuário, para reduzir o risco de bloqueio do navegador.
+        const newTab = window.open('https://titan-imports.vercel.app/', '_blank');
+        if (newTab) {
+          newTab.opener = null;
+        }
+
+        q2.classList.add('hidden');
+        finish.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
