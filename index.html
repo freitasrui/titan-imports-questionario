@@ -63,6 +63,12 @@
     button:hover { transform:translateY(-2px); background:#d0ff55; }
     button.secondary { background:transparent; color:var(--white); border-color:#555; }
     button.secondary:hover { border-color:var(--green); color:var(--green); background:rgba(184,255,0,.06); }
+
+    .answer-note {
+      color:#a9a9a9; font-size:10px; line-height:1.6; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase; margin:20px auto 0;
+      max-width:520px;
+    }
     .hidden { display:none; }
     .destination { color:#aaa; font-size:11px; letter-spacing:.1em; line-height:1.7; margin-top:28px; text-transform:uppercase; }
     .destination strong { color:var(--green); font-weight:800; }
@@ -91,21 +97,24 @@
       </div>
 
       <div id="question1">
-        <h1><span class="accent">Você está seguindo</span><br>alguma dieta atualmente?</h1>
+        <h1><span class="accent">Você já usou as famosas</span><br>canetinhas para atingir seu objetivo?</h1>
         <p class="subtitle">Responda à pergunta para continuar.</p>
         <div class="choices">
           <button type="button" data-answer="SIM">SIM</button>
           <button type="button" class="secondary" data-answer="NÃO">NÃO</button>
         </div>
+        
       </div>
 
       <div id="question2" class="hidden">
-        <h1><span class="accent">Você considera que mantém</span><br>uma alimentação saudável?</h1>
+        <h1><span class="accent">Você já conhecia</span><br>a TITAN IMPORTS?</h1>
         <p class="subtitle">Só mais uma pergunta.</p>
         <div class="choices">
           <button type="button" data-answer="SIM">SIM</button>
           <button type="button" class="secondary" data-answer="NÃO">NÃO</button>
         </div>
+        <p class="answer-note">APÓS RESPONDER ESTA PERGUNTA, VOCÊ SERÁ DIRECIONADO PARA ENTRAR EM NOSSO GRUPO.</p>
+        
       </div>
 
       <div id="finish" class="hidden">
