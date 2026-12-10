@@ -63,6 +63,7 @@ q1.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListen
 q2.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListener('click',()=>{
   rastrear('QuestionarioPergunta2',{resposta:button.dataset.answer});
   rastrear('QuestionarioConcluido');
-  const newTab=window.open(linkComParametros(),'_blank');if(newTab)newTab.opener=null;
+  // Abre o site principal na mesma aba, com uma pequena pausa para os eventos serem enviados
+  setTimeout(()=>{window.location.href=linkComParametros();},300);
 }));
 </script></body></html>
