@@ -3,6 +3,18 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000"><title>Questionário | Titan Imports</title>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1889775628695202');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1889775628695202&ev=PageView&noscript=1" alt=""></noscript>
+<!-- Fim Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +43,26 @@ footer{position:relative;z-index:1;border-top:1px solid #242424;padding:18px 22p
 </section></main><footer>TITAN IMPORTS &nbsp; • &nbsp; CANAL OFICIAL</footer>
 <script>
 const q1=document.getElementById('question1'),q2=document.getElementById('question2'),step2=document.getElementById('step2');
-q1.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListener('click',()=>{q1.classList.add('hidden');q2.classList.remove('hidden');step2.classList.add('active')}));
-q2.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListener('click',()=>{const newTab=window.open('https://titan-imports.vercel.app/','_blank');if(newTab)newTab.opener=null;}));
+const SITE_PRINCIPAL='https://titan-imports.vercel.app/';
+
+// Envia um evento ao pixel sem quebrar a página se ele estiver bloqueado
+function rastrear(nome,dados){try{if(window.fbq)fbq('trackCustom',nome,dados||{});}catch(e){}}
+
+// Repassa ao site principal os parâmetros do anúncio (fbclid, utm_*, etc.)
+function linkComParametros(){
+  const destino=new URL(SITE_PRINCIPAL);
+  new URLSearchParams(window.location.search).forEach((valor,chave)=>destino.searchParams.set(chave,valor));
+  return destino.toString();
+}
+
+q1.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListener('click',()=>{
+  rastrear('QuestionarioPergunta1',{resposta:button.dataset.answer});
+  q1.classList.add('hidden');q2.classList.remove('hidden');step2.classList.add('active');
+}));
+
+q2.querySelectorAll('button[data-answer]').forEach(button=>button.addEventListener('click',()=>{
+  rastrear('QuestionarioPergunta2',{resposta:button.dataset.answer});
+  rastrear('QuestionarioConcluido');
+  const newTab=window.open(linkComParametros(),'_blank');if(newTab)newTab.opener=null;
+}));
 </script></body></html>
